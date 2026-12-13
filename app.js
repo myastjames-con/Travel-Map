@@ -12,8 +12,12 @@ const PEOPLE = {
   thomas:   { label: "Thomas",   color: "#edade0" }, 
   mya:      { label: "Mya",      color: "#81ab5e" },  
   together: { label: "Together", color: "#5760d7" },
-  RoadTrip: { label: "Our Road Trips", color: "#6f4f1c" }  
+  RoadTrip: { label: "Our Road Trips", color: "#6f4f1c" },
+  hiking:   { label: "Hikes",    color: "#c2553a" }
 };
+
+// Big photo at the top of the home page. Leave "" for a plain green cover.
+const COVER_PHOTO = "photos/Thomas-Portugal/Lagos2.JPG";
 const OUR_PLACES_COLOR = "#b8656f";
 
 // Map background style. None of these need an API key.
@@ -108,7 +112,7 @@ const trips = [
     who: "thomas",
     title: "Liguria",
     date: "August 2022",
-    lat: 44.5000, lng: -8.8333,
+    lat: 44.4056, lng: 8.9463,
     emoji: "🇮🇹",
     photo: "https://picsum.photos/seed/banff/800/500",
     story: `A story about`
@@ -117,7 +121,7 @@ const trips = [
     who: "thomas",
     title: "Berner Oberland",
     date: "August 2022",
-    lat: 46.6688, lng: -7.9167,
+    lat: 46.6688, lng: 7.9167,
     emoji: "🇨🇭",
     photo: "https://picsum.photos/seed/banff/800/500",
     story: `A story about this trip.`
@@ -199,7 +203,7 @@ const trips = [
     who: "mya",
     title: "Orlando",
     date: "May 2023",
-    lat: 42.3601, lng: -71.0589,
+    lat: 28.5384, lng: -81.3789,
     emoji: "🇺🇸",
     photo: "https://picsum.photos/seed/lisbon/800/500",
     story: `A story about this trip.`
@@ -298,7 +302,7 @@ const trips = [
     who: "mya",
     title: "Palm desert",
     date: "May 2023",
-    lat: 33.8304, lng: -115.5708,
+    lat: 33.7222, lng: -116.3745,
     emoji: "🇺🇸",
     photo: "https://picsum.photos/seed/lisbon/800/500",
     story: `A story about this trip.`
@@ -384,7 +388,8 @@ const trips = [
     date: "October 2024",
     lat: 63.9881817, lng: -19.0727105,
     emoji: "🇮🇸",
-    photo: ["photos/Landmannalaugar.jpg"],
+    photos: ["photos/Landmannalaugar.jpg", "photos/Landmannalaugar2.jpg", "photos/Landmannalaugar3.jpg", "photos/Landmannalaugar4.jpg", "photos/Landmannalaugar5.jpg", "photos/Landmannalaugar6.jpg", "photos/Landmannalaugar7.jpg", "photos/Landmannalaugar8.jpg", "photos/Landmannalaugar9.jpg", "photos/Landmannalaugar10.jpg", "photos/Landmannalaugar11.jpg", "photos/Landmannalaugar12.jpg", "photos/Landmannalaugar13.jpg", "photos/Landmannalaugar14.jpg", "photos/Landmannalaugar15.jpg", "photos/Landmannalaugar16.jpg", "photos/Landmannalaugar17.jpg", "photos/Landmannalaugar18.jpg", "photos/Landmannalaugar19.jpg", "photos/Landmannalaugar20.jpg", "photos/Landmannalaugar21.jpg"],
+
     story: `Decided to go to Tadoussac for the weekend and was it beautiful!! We went whale watching and saw a few belugas. We stays on the dunes the first night and the stas were unbelivable. The view in the morning of the dunes on the St-Lawrence river was breathtaking. For the second night we stayed at the Zec and went to see the chute ... and it is one of the prettyiest whterfalls we have ever seen. It wasnt the easiest to get to but so worth it! We also hicked l'Acropole des draveurs in the Parc national des Hautes-Gorge-de-la-Riviere-Malbaie`
   },
    {
@@ -410,34 +415,7 @@ const trips = [
   who: "together",
     title: "Svinafellsjökull",
     date: "October 2024",
-    lat: 64.6500, lng: -19.2500,
-    emoji: "🇮🇸",
-    photo: ["photos/Svinafellsjökull.jpg"],
-    story: ''
-    },
-     {
-  who: "RoadTrip",
-    title: "Iceland",
-    date: "October 2024",
-    lat: 64.6500, lng: -19.2500,
-    emoji: "🇮🇸",
-    photo: ["photos/Svinafellsjökull.jpg"],
-    story: ''
-    },
-   {
-  who: "RoadTrip",
-    title: "Chalevoix",
-    date: "October 2024",
-    lat: 64.6500, lng: -19.2500,
-    emoji: "🇮🇸",
-    photo: ["photos/Svinafellsjökull.jpg"],
-    story: ''
-    },
-     {
-  who: "Tadoussac",
-    title: "Svinafellsjökull",
-    date: "October 2024",
-    lat: 64.6500, lng: -19.2500,
+    lat: 64.0086, lng: -16.8744,
     emoji: "🇮🇸",
     photo: ["photos/Svinafellsjökull.jpg"],
     story: ''
@@ -530,19 +508,24 @@ Here's to all the places we haven't found yet.
 Merry Christmas ❤️`;
 
 
-/* 🗺️ THE MAPS (order = order on the home page)*/
+/* =========================================================
+   🗺️ THE MAPS (order = order on the home page)
+   cover (optional): a photo for the map's card on the home page.
+   Leave it out and the first photo from that map is used.
+   ========================================================= */
 const MAPS = [
-  { id: "thomas",   title: "Thomas's trips",   description: "Where he went",          emoji: "📷", who: ["thomas"],   color: PEOPLE.thomas.color },
-  { id: "mya",      title: "Mya's trips",      description: "Where she went",         emoji: "🌷", who: ["mya"],      color: PEOPLE.mya.color },
-  { id: "together", title: "Trips together",   description: "Where we went together", emoji: "🥾", who: ["together"], color: PEOPLE.together.color },
-  { id: "RoadTrip", title: "Road Trip",       description: "Our Road trips", emoji: "🚗", who: ["RoadTrip"], color: PEOPLE.RoadTrip.color },
-  { id: "all",      title: "Every trip",       description: "All three maps in one",  emoji: "🗺️", who: ["thomas", "mya", "together", "RoadTrip"], color: "#2c3a30", legend: true },
-  { id: "ours",     title: "Our places",       description: "The little spots that are ours", emoji: "🐄", source: "ours", color: OUR_PLACES_COLOR, private: true, trail: true, ending: true }
+  { id: "thomas",    title: "Thomas's trips",  description: "Where he went",                       emoji: "🐮", who: ["thomas"],   color: PEOPLE.thomas.color, cover: "photos/Thomas_coverpic.JPG"},
+  { id: "mya",       title: "Mya's trips",     description: "Where she went",                      emoji: "🐸", who: ["mya"],      color: PEOPLE.mya.color, cover: "photos/landmannalaugar6.jpg"},
+  { id: "together",  title: "Trips together",  description: "Where we went together",              emoji: "🛩️", who: ["together"], color: PEOPLE.together.color, cover: "photos/Together_coverpic.jpg" },
+  { id: "roadtrips", title: "Road trips",      description: "The drives and the stops along the way", emoji: "🚘", routes: "roadtrips", kind: "RoadTrip", color: PEOPLE.RoadTrip.color, cover: "photos/Roadtrips_coverpic.jpg" },
+  { id: "hikes",     title: "Favourite hikes", description: "Our hikes, long and short",            emoji: "🥾", routes: "hikes",     kind: "hiking",   color: PEOPLE.hiking.color, cover: "photos/Hiking_coverpic.jpg" },
+  { id: "all",       title: "Every trip",      description: "Every pin, all in one map",            emoji: "🗺️", who: ["thomas", "mya", "together"], includeRoutes: ["roadtrips", "hikes"], color: "#2c3a30", legend: true },
+  { id: "ours",      title: "Our places",      description: "The little spots that are ours",       emoji: "🐄", source: "ours", color: OUR_PLACES_COLOR, private: true, trail: true, ending: true }
 ];
 
 
 /* =========================================================
-   The machinery
+   The machinery 
    ========================================================= */
 
 const params = new URLSearchParams(location.search);
@@ -552,28 +535,208 @@ const visibleMaps = MAPS.filter(m => !m.private || isThomas);
 const $ = id => document.getElementById(id);
 const home = $("home"), mapView = $("mapView"), card = $("card"), ending = $("ending");
 
-function placesFor(m) {
-  return m.source === "ours" ? ourPlaces : trips.filter(t => m.who.includes(t.who));
+/* ---------- Road trips & hikes (lists of routes with stops) ---------- */
+const ROUTE_SETS = {
+  roadtrips: { list: () => (typeof roadTrips !== "undefined" ? roadTrips : []), kind: "RoadTrip" },
+  hikes:     { list: () => (typeof hikes     !== "undefined" ? hikes     : []), kind: "hiking" }
+};
+
+function routeStops(setName) {
+  const set = ROUTE_SETS[setName];
+  return set.list().flatMap(t =>
+    t.stops.map((s, n) => ({ ...s, trip: t, kind: set.kind, stopNum: n + 1, date: s.date || t.date }))
+  );
 }
+
+function placesFor(m) {
+  if (m.routes) return routeStops(m.routes);
+  if (m.source === "ours") return ourPlaces;
+  const list = trips.filter(t => m.who.includes(t.who));
+  return (m.includeRoutes || []).reduce((all, name) => all.concat(routeStops(name)), list);
+}
+
 function colorFor(m, p) {
+  // Road trip / hike stops: each trip's own colour on its own map,
+  // the colour from PEOPLE on the Every trip map
+  if (p.trip) return m.routes ? (p.trip.color || PEOPLE[p.kind].color) : PEOPLE[p.kind].color;
   return m.source === "ours" ? OUR_PLACES_COLOR : (PEOPLE[p.who]?.color || "#5e7d5a");
 }
 
-/* ---------- Home page ---------- */
-if (isThomas) $("homeSub").textContent = "Merry Christmas, Thomas. Pick a map ♡";
+function photosOf(p) {
+  const raw = p.photos || p.photo || [];
+  return (Array.isArray(raw) ? raw : [raw]).filter(Boolean);
+}
 
+/* ---------- Home page ---------- */
+if (isThomas) $("homeSub").textContent = "Merry Christmas, Thomas ♡ Pick a map to start.";
+
+// Cover photo (falls back to a plain green cover if missing)
+const heroImg = $("heroImg");
+if (COVER_PHOTO) {
+  heroImg.src = COVER_PHOTO;
+  heroImg.onload = () => $("hero").classList.add("has-photo");
+}
+
+// Little numbers under the cover (public maps only).
+// "places" and "countries" open a list; "road trips" and "hikes" open their map.
+const FLAG_RE = /\p{Regional_Indicator}{2}|🏴[\u{E0061}-\u{E007A}]+\u{E007F}/gu;
+const UK_PARTS = { gbeng: "England", gbsct: "Scotland", gbwls: "Wales" };
+const regionNames = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
+
+function countryName(flag) {
+  const cps = [...flag].map(c => c.codePointAt(0));
+  if (cps[0] === 0x1F3F4) {   // England, Scotland, Wales
+    const tag = cps.slice(1, -1).map(c => String.fromCharCode(c - 0xE0000)).join("");
+    return UK_PARTS[tag] || "United Kingdom";
+  }
+  const code = cps.map(c => String.fromCharCode(c - 0x1F1E6 + 65)).join("");
+  try { return regionNames?.of(code) || code; } catch { return code; }
+}
+
+// Who went where: every place with the map it lives on, so it can be opened
+const GROUPS = [
+  { id: "thomas",   label: "Thomas",   color: PEOPLE.thomas.color,   maps: ["thomas"] },
+  { id: "mya",      label: "Mya",      color: PEOPLE.mya.color,      maps: ["mya"] },
+  { id: "together", label: "Together", color: PEOPLE.together.color, maps: ["together", "roadtrips", "hikes"] }
+];
+function groupPlaces(group) {
+  return group.maps.flatMap(mapId => {
+    const m = MAPS.find(x => x.id === mapId);
+    return m ? placesFor(m).map((p, index) => ({ p, mapId, index })) : [];
+  });
+}
+function groupCountries(group) {
+  const byFlag = new Map();
+  groupPlaces(group).forEach(({ p }) => {
+    (p.emoji || "").match(FLAG_RE)?.forEach(flag => {
+      if (!byFlag.has(flag)) byFlag.set(flag, { flag, name: countryName(flag), places: [] });
+      const list = byFlag.get(flag).places;
+      if (!list.includes(p.title)) list.push(p.title);
+    });
+  });
+  return [...byFlag.values()].sort((x, y) => x.name.localeCompare(y.name));
+}
+
+(function buildStats() {
+  const pub = MAPS.filter(m => !m.private && !m.includeRoutes);
+  const places = new Set(pub.flatMap(placesFor).map(p => p.title.trim().toLowerCase()));
+  const flags = new Set(pub.flatMap(placesFor).flatMap(p => (p.emoji || "").match(FLAG_RE) || []));
+  const items = [
+    [places.size, "places", () => openSheet("places")],
+    [flags.size, "countries", () => openSheet("countries")],
+    [ROUTE_SETS.roadtrips.list().length, "road trips", () => openSheet("roadtrips")],
+    [ROUTE_SETS.hikes.list().length, "hikes", () => openSheet("hikes")]
+  ].filter(([n]) => n > 0);
+  const box = $("stats");
+  items.forEach(([n, label, action]) => {
+    const btn = document.createElement("button");
+    btn.innerHTML = `<strong>${n}</strong><span>${label} ›</span>`;
+    btn.onclick = action;
+    box.appendChild(btn);
+  });
+})();
+
+/* ---------- The "who went where" list ---------- */
+const sheet = $("sheet");
+let sheetKind = "places", sheetGroup = "together";
+
+function openSheet(kind) {
+  sheetKind = kind;
+  $("sheetTitle").textContent = {
+    places: "Places we've been", countries: "Countries we've been to",
+    roadtrips: "Our road trips", hikes: "Our hikes"
+  }[kind];
+  renderSheet();
+  sheet.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function closeSheet() {
+  sheet.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function renderSheet() {
+  // Road trips & hikes: one list of trips, no tabs
+  if (ROUTE_SETS[sheetKind]) return renderTripList(sheetKind);
+  $("sheetTabs").classList.remove("hidden");
+
+  // Tabs, each with its count
+  $("sheetTabs").innerHTML = GROUPS.map(g => {
+    const n = sheetKind === "places" ? groupPlaces(g).length : groupCountries(g).length;
+    return `<button role="tab" style="--c:${g.color}" aria-selected="${g.id === sheetGroup}" data-g="${g.id}">
+      ${g.label} <span>${n}</span></button>`;
+  }).join("");
+  $("sheetTabs").querySelectorAll("button").forEach(b => b.onclick = () => { sheetGroup = b.dataset.g; renderSheet(); });
+
+  const g = GROUPS.find(x => x.id === sheetGroup);
+  const list = $("sheetList");
+  list.style.setProperty("--c", g.color);
+
+  if (sheetKind === "countries") {
+    const countries = groupCountries(g);
+    list.innerHTML = countries.length
+      ? countries.map(c => `<li class="country"><span class="ic">${c.flag}</span>
+          <span class="tx"><b>${c.name}</b><small>${c.places.join(" · ")}</small></span></li>`).join("")
+      : `<li class="none">Nothing here yet.</li>`;
+    return;
+  }
+
+  const places = groupPlaces(g);
+  const section = id => ({ roadtrips: "On our road trips", hikes: "On our hikes" })[id];
+  let last = null, html = "";
+  places.forEach(({ p, mapId, index }) => {
+    if (section(mapId) && mapId !== last) html += `<li class="sub">${section(mapId)}</li>`;
+    last = mapId;
+    html += `<li><a href="#/${mapId}/${index}"><span class="ic">${p.emoji || "📍"}</span>
+      <span class="tx"><b>${p.title}</b><small>${[p.trip?.name, p.date].filter(Boolean).join(" · ")}</small></span>
+      <span class="go">›</span></a></li>`;
+  });
+  list.innerHTML = html || `<li class="none">Nothing here yet.</li>`;
+}
+
+function renderTripList(setName) {
+  $("sheetTabs").classList.add("hidden");
+  const set = ROUTE_SETS[setName];
+  const list = $("sheetList");
+  list.style.setProperty("--c", PEOPLE[set.kind].color);
+
+  let firstPin = 0;   // index of each trip's first stop on its map
+  const html = set.list().map(t => {
+    const index = firstPin;
+    firstPin += t.stops.length;
+    const stats = Object.values(t.stats || {}).filter(Boolean);
+    const stops = t.stops.length > 1 ? `${t.stops.length} stops` : "";
+    const details = [t.nickname ? t.name : "", t.date, stops, ...stats].filter(Boolean).join(" · ");
+    const icon = t.emoji || t.stops[0]?.emoji || (set.kind === "hiking" ? "🥾" : "🚗");
+    return `<li><a href="#/${setName}/${index}" style="--c:${t.color || PEOPLE[set.kind].color}">
+      <span class="ic">${icon}</span>
+      <span class="tx"><b>${t.nickname ? `“${t.nickname}”` : t.name}</b><small>${details}</small></span>
+      <span class="go">›</span></a></li>`;
+  }).join("");
+  list.innerHTML = html || `<li class="none">Nothing here yet.</li>`;
+}
+
+$("sheetClose").onclick = closeSheet;
+sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("show")) closeSheet(); });
+
+// Map cards
 visibleMaps.forEach(m => {
-  const n = placesFor(m).length;
+  const cover = m.cover || placesFor(m).flatMap(photosOf).find(src => !/^https?:/.test(src));
   const a = document.createElement("a");
   a.href = "#/" + m.id;
   a.className = "map-card" + (m.private ? " private" : "");
   a.style.setProperty("--c", m.color);
   a.innerHTML = `
-    <span class="emoji">${m.emoji}</span>
+    <span class="thumb">
+      ${cover ? `<img src="${cover}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+      <span class="emoji">${m.emoji}</span>
+    </span>
     <span class="text">
       <span class="title">${m.title}</span>
       <span class="desc">${m.description}</span>
     </span>
+    <span class="arrow" aria-hidden="true">→</span>
     ${m.private ? '<span class="tag">Just for you</span>' : ""}`;
   $("mapGrid").appendChild(a);
 });
@@ -610,13 +773,24 @@ function openMap(m) {
   layer.clearLayers();
   card.classList.remove("open");
 
-  // Legend (only on the combined map)
-  const legend = $("legend");
-  legend.classList.toggle("hidden", !m.legend);
-  if (m.legend) {
-    legend.innerHTML = Object.values(PEOPLE)
-      .map(p => `<span><i style="background:${p.color}"></i>${p.label}</span>`).join("");
+  // Legend: people on "Every trip", trip names on road trip / hike maps
+  let legendItems = null;
+  if (m.legend) legendItems = Object.values(PEOPLE).map(p => [p.label, p.color]);
+  else if (m.routes) {
+    const list = ROUTE_SETS[m.routes].list();
+    const items = list.map(t => [t.name, t.color || PEOPLE[ROUTE_SETS[m.routes].kind].color]);
+    // only useful when the trips have different colours
+    if (items.length > 1 && items.length <= 8 && new Set(items.map(i => i[1])).size > 1) legendItems = items;
   }
+  const legend = $("legend");
+  legend.classList.toggle("hidden", !legendItems);
+  if (legendItems) {
+    legend.innerHTML = legendItems
+      .map(([label, color]) => `<span><i style="background:${color}"></i>${label}</span>`).join("");
+  }
+
+  // Route lines (road trips, hikes)
+  if (m.routes) drawRouteLines(ROUTE_SETS[m.routes]);
 
   // Pins
   markers = activePlaces.map((p, i) => {
@@ -638,6 +812,7 @@ function openMap(m) {
 
   $("empty").classList.toggle("hidden", activePlaces.length > 0);
   $("tourBtn").classList.toggle("hidden", activePlaces.length === 0);
+  $("hint").classList.toggle("hidden", activePlaces.length === 0);
   fitAll(false);
 }
 
@@ -648,13 +823,101 @@ function fitAll(animate) {
   animate ? map.flyToBounds(b, { ...opts, duration: 1.2 }) : map.fitBounds(b, opts);
 }
 
+/* ---------- Route lines from GPX / GeoJSON files ---------- */
+function drawRouteLines(set) {
+  // Own sub-group: if you leave the map before a file finishes
+  // loading, the line quietly lands nowhere instead of on the wrong map.
+  const group = L.layerGroup().addTo(layer);
+  set.list().forEach(t => {
+    const color = t.color || PEOPLE[set.kind].color;
+    const dashed = () => L.polyline(t.stops.map(s => [s.lat, s.lng]), {
+      color, weight: 3, dashArray: "2 10", lineCap: "round", opacity: .85
+    }).addTo(group);
+
+    if (!t.route) { dashed(); return; }
+    fetchRoute(t.route)
+      .then(r => {
+        L.polyline(r.lines, { color: "white", weight: 8, opacity: .9, lineJoin: "round" }).addTo(group);
+        L.polyline(r.lines, { color, weight: 4.5, opacity: .95, lineJoin: "round" }).addTo(group);
+      })
+      .catch(err => {
+        console.warn(`Couldn't load the route "${t.route}", using a dashed line instead.`, err);
+        dashed();
+      });
+  });
+}
+
+const ROUTE_FILES = {};
+function fetchRoute(url) {
+  if (!ROUTE_FILES[url]) {
+    ROUTE_FILES[url] = fetch(url)
+      .then(r => { if (!r.ok) throw new Error("File not found (" + r.status + ")"); return r.text(); })
+      .then(text => measureRoute(url.toLowerCase().endsWith(".gpx") ? readGPX(text) : readGeoJSON(JSON.parse(text))));
+    ROUTE_FILES[url].catch(() => delete ROUTE_FILES[url]);
+  }
+  return ROUTE_FILES[url];
+}
+
+// Returns lines of [lat, lng, elevation?] points
+function readGPX(text) {
+  const doc = new DOMParser().parseFromString(text, "application/xml");
+  const toLine = (parent, tag) => [...parent.getElementsByTagName(tag)].map(pt => {
+    const ele = pt.getElementsByTagName("ele")[0];
+    return [+pt.getAttribute("lat"), +pt.getAttribute("lon"), ele ? +ele.textContent : null];
+  });
+  let lines = [...doc.getElementsByTagName("trkseg")].map(seg => toLine(seg, "trkpt"));
+  if (!lines.some(l => l.length > 1)) lines = [...doc.getElementsByTagName("rte")].map(r => toLine(r, "rtept"));
+  lines = lines.filter(l => l.length > 1);
+  if (!lines.length) throw new Error("No route found in the GPX file");
+  return lines;
+}
+
+function readGeoJSON(gj) {
+  const lines = [];
+  const flip = coords => coords.map(c => [c[1], c[0], c[2] ?? null]);  // GeoJSON is [lng, lat, ele]
+  const add = g => {
+    if (!g) return;
+    if (g.type === "LineString") lines.push(flip(g.coordinates));
+    else if (g.type === "MultiLineString") g.coordinates.forEach(l => lines.push(flip(l)));
+    else if (g.type === "GeometryCollection") g.geometries.forEach(add);
+  };
+  (gj.type === "FeatureCollection" ? gj.features : [gj]).forEach(f => add(f.type === "Feature" ? f.geometry : f));
+  if (!lines.length) throw new Error("No line found in the GeoJSON file");
+  return lines;
+}
+
+// Works out distance and total climb from the route
+function measureRoute(lines) {
+  const R = 6371, rad = d => d * Math.PI / 180;
+  let km = 0, climb = 0, hasEle = false;
+  lines.forEach(line => {
+    let low = null;
+    line.forEach((pt, i) => {
+      if (i > 0) {
+        const [a, b] = [line[i - 1], pt];
+        const x = Math.sin(rad(b[0] - a[0]) / 2) ** 2 +
+                  Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2;
+        km += 2 * R * Math.asin(Math.sqrt(x));
+      }
+      if (pt[2] != null && !isNaN(pt[2])) {
+        hasEle = true;
+        if (low === null || pt[2] < low) low = pt[2];
+        else if (pt[2] - low >= 5) { climb += pt[2] - low; low = pt[2]; }  // ignore GPS jitter
+      }
+    });
+  });
+  return {
+    lines: lines.map(l => l.map(p => [p[0], p[1]])),
+    distance: km >= 10 ? `${Math.round(km)} km` : `${km.toFixed(1)} km`,
+    elevation: hasEle ? `${Math.round(climb)} m` : ""
+  };
+}
+
 /* ---------- Photo gallery (swipe, arrows or dots) ---------- */
 const gallery = $("gallery"), slides = $("slides"), dots = $("dots");
 
 function buildGallery(p) {
-  // Accepts photos: [...] or photo: "..." or photo: [...]
-  const raw = p.photos || p.photo || [];
-  const photos = Array.isArray(raw) ? raw : [raw];
+  const photos = photosOf(p);
   gallery.classList.toggle("hidden", photos.length === 0);
   gallery.classList.toggle("multi", photos.length > 1);
 
@@ -697,6 +960,22 @@ slides.addEventListener("scroll", () => requestAnimationFrame(updateGallery), { 
 $("gPrev").onclick = () => goToPhoto(photoIndex() - 1);
 $("gNext").onclick = () => goToPhoto(photoIndex() + 1);
 
+/* ---------- Hike stats (distance, climb, time) ---------- */
+function showStats(p) {
+  const box = $("cStats");
+  const render = auto => {
+    const s = { ...(auto || {}), ...Object.fromEntries(Object.entries(p.trip?.stats || {}).filter(([, v]) => v)) };
+    const chips = [["📏", s.distance], ["⛰️", s.elevation && s.elevation + " climb"], ["⏱️", s.time]]
+      .filter(([, v]) => v).map(([icon, v]) => `<span>${icon} ${v}</span>`).join("");
+    box.innerHTML = chips;
+    box.classList.toggle("hidden", !chips);
+  };
+  render();
+  if (p.kind === "hiking" && p.trip.route) {
+    fetchRoute(p.trip.route).then(r => { if (activePlaces[current] === p) render(r); }).catch(() => {});
+  }
+}
+
 /* ---------- Story card ---------- */
 function show(i) {
   current = i;
@@ -704,11 +983,14 @@ function show(i) {
   const m = activeMap;
 
   card.style.setProperty("--c", colorFor(m, p));
-   buildGallery(p);
+  buildGallery(p);
 
-  const who = m.source === "ours" ? "" : PEOPLE[p.who]?.label;
+  let who;
+  if (p.trip) who = p.trip.stops.length > 1 ? `${p.trip.name} · Stop ${p.stopNum}` : p.trip.name;
+  else who = m.source === "ours" ? "" : PEOPLE[p.who]?.label;
   $("cMeta").textContent = [who, p.date].filter(Boolean).join(" · ");
   $("cTitle").textContent = p.title;
+  showStats(p);
   $("cStory").textContent = p.story;
   $("cCount").textContent = `${i + 1} / ${activePlaces.length}`;
 
@@ -721,6 +1003,7 @@ function show(i) {
 
   card.querySelector(".body").scrollTop = 0;
   card.classList.add("open");
+  $("hint").classList.add("hidden");
 
   // Fly to the pin, nudged up so the card doesn't cover it
   const zoom = p.zoom || 11;
@@ -731,6 +1014,7 @@ function show(i) {
 
 function closeCard() {
   card.classList.remove("open");
+  $("hint").classList.remove("hidden");
   markers.forEach(mk => mk.getElement()?.firstChild?.classList.remove("active"));
   fitAll(true);
 }
@@ -746,7 +1030,7 @@ $("nextBtn").onclick = () => {
 $("prevBtn").onclick = () => current > 0 && show(current - 1);
 $("closeBtn").onclick = closeCard;
 $("tourBtn").onclick = () => show(0);
-$("againBtn").onclick = () => { ending.classList.remove("show"); fitAll(true); };
+$("againBtn").onclick = () => { ending.classList.remove("show"); $("hint").classList.remove("hidden"); fitAll(true); };
 
 /* ---------- Simple page switching (#/thomas, #/all, …) ---------- */
 function showHome() {
@@ -757,9 +1041,14 @@ function showHome() {
 }
 
 function route() {
-  const id = location.hash.replace("#/", "");
+  closeSheet();
+  // #/together or #/together/3 (opens the 4th pin of that map)
+  const [id, pin] = location.hash.replace("#/", "").split("/");
   const m = visibleMaps.find(x => x.id === id);
-  m ? openMap(m) : showHome();
+  if (!m) return showHome();
+  openMap(m);
+  const i = parseInt(pin, 10);
+  if (i >= 0 && i < activePlaces.length) requestAnimationFrame(() => show(i));
 }
 
 window.addEventListener("hashchange", route);
